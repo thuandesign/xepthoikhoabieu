@@ -3,212 +3,334 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#1e40af">
+  <meta name="theme-color" content="#0e3b7a">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content=
-"Xếp thời khóa biểu ">  <title>Xếp thời khóa biểu trường TH Long Trạch</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="APP SCHOOL - TEACHER'S ASSISTANT">
+  <title>APP SCHOOL — Teacher's Assistant</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { 
-      height: 100%; 
-      overflow: hidden; 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc; 
+    :root {
+      --splash-dark: #071b3a;
+      --splash-mid: #0e3b7a;
+      --splash-bright: #1958b8;
+      --gold: #fde68a;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
     }
 
-    /* ========== LOADER ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #eef3f9;
+    }
+
+    /* ========== MÀN HÌNH CHÀO ẤN TƯỢNG ========== */
     #loader {
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: #ffffff;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 24px;
+      color: #ffffff;
       z-index: 9999;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-    }
-    .app-logo {
-      width: 80px; height: 80px;
-      margin-bottom: 20px;
-      border-radius: 18px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      object-fit: cover;
-    }
-    .spinner {
-      width: 36px; height: 36px;
-      border: 3.5px solid #e2e8f0;
-      border-top-color: #2563eb;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    .loading-text {
-      margin-top: 14px;
-      font-size: 14px;
-      color: #64748b;
-      font-weight: 500;
+      overflow: hidden;
+      background:
+        radial-gradient(800px 440px at 15% 15%, rgba(96, 165, 250, 0.28), transparent 60%),
+        radial-gradient(680px 420px at 85% 85%, rgba(251, 191, 36, 0.16), transparent 55%),
+        linear-gradient(155deg, var(--splash-dark) 0%, var(--splash-mid) 52%, var(--splash-bright) 100%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease, transform 0.45s ease;
     }
 
-    /* ĐẶT THÔNG TIN TÁC GIẢ NẰM Ở ĐÁY MÀN HÌNH LOADER */
-    .developer-info {
+    #loader::before {
+      content: "";
       position: absolute;
-      bottom: 24px;
-      left: 0;
-      width: 100%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(147, 197, 253, 0.18), transparent 70%);
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .splash-card {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      font-size: 13px;
-      color: #94a3b8;
-      font-weight: 400;
-      padding: 0 10px;
+      max-width: 360px;
+      animation: splashEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .developer-info a {
-      color: #2563eb;
-      text-decoration: none;
+
+    @keyframes splashEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .logo-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold), rgba(255, 255, 255, 0.92) 48%, #93c5fd);
+      box-shadow:
+        0 20px 45px rgba(3, 12, 29, 0.45),
+        0 0 30px rgba(96, 165, 250, 0.25);
+      margin-bottom: 20px;
+    }
+
+    .app-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+
+    .splash-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .splash-title {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .splash-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: rgba(241, 245, 249, 0.82);
+      line-height: 1.5;
+    }
+
+    /* Thanh tiến trình mảnh chạy mượt */
+    .progress-track {
+      width: 210px;
+      height: 4px;
+      margin-top: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar {
+      width: 48%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), #ffffff, #93c5fd);
+      animation: progressSweep 1.35s ease-in-out infinite;
+    }
+
+    @keyframes progressSweep {
+      0% { transform: translateX(-105%); }
+      100% { transform: translateX(250%); }
+    }
+
+    .loading-text {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: rgba(226, 232, 240, 0.85);
       font-weight: 500;
+      letter-spacing: 0.2px;
     }
-    .developer-info a:hover {
-      text-decoration: underline;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
     #loader.hidden {
       opacity: 0;
       visibility: hidden;
+      transform: scale(1.02);
+      pointer-events: none;
     }
 
-    /* ========== IFRAME ========== */
+    /* ========== IFRAME ỨNG DỤNG ========== */
     iframe {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       border: none;
       display: block;
     }
 
-    /* ========== NÚT CÀI ĐẶT ỨNG DỤNG ========== */
+    /* ========== NÚT CÀI ĐẶT PWA (ANDROID / CHROME / EDGE) ========== */
     #install-banner {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1e40af;
-      color: white;
-      padding: 14px 28px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 600;
-      box-shadow: 0 8px 25px rgba(30, 64, 175, 0.35);
-      display: none;               /* ẩn mặc định */
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: none;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       z-index: 10000;
       cursor: pointer;
-      transition: all 0.3s ease;
-      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       white-space: nowrap;
     }
+
     #install-banner:hover {
-      background: #1e3a8a;
-      transform: translateX(-50%) translateY(-3px);
-      box-shadow: 0 12px 30px rgba(30, 64, 175, 0.45);
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 16px 32px rgba(29, 78, 216, 0.5);
     }
+
     #install-banner svg {
-      width: 20px; height: 20px;
+      width: 18px;
+      height: 18px;
       fill: currentColor;
     }
 
-    /* Hướng dẫn cài trên iOS (Safari) */
+    /* ========== HƯỚNG DẪN CÀI TRÊN iOS (SAFARI) ========== */
     #ios-guide {
       position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: white;
-      padding: 20px;
-      border-radius: 20px 20px 0 0;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.12);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      padding: 22px 20px 26px;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.16);
       z-index: 10001;
       display: none;
       text-align: center;
+      animation: iosSlideUp 0.3s ease;
     }
+
+    @keyframes iosSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
     #ios-guide h3 {
       font-size: 17px;
-      margin-bottom: 12px;
-      color: #1e293b;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
     }
+
     #ios-guide p {
-      font-size: 14px;
+      font-size: 13.5px;
       color: #64748b;
       line-height: 1.5;
       margin-bottom: 16px;
     }
+
     #ios-guide .steps {
       display: flex;
       justify-content: center;
-      gap: 18px;
+      gap: 24px;
       margin-bottom: 18px;
-      flex-wrap: wrap;
     }
+
     #ios-guide .step {
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 13px;
-      color: #475569;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
     }
+
     #ios-guide .step-icon {
-      width: 44px; height: 44px;
-      background: #f1f5f9;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 6px;
       font-size: 20px;
     }
+
     #ios-guide button {
-      background: #1e40af;
-      color: white;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
       border: none;
-      padding: 12px 32px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 11px 32px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
     }
   </style>
 </head>
 <body>
 
-  <!-- LOADER -->
+  <!-- MÀN HÌNH CHÀO -->
   <div id="loader">
-    <img src="logo.png" alt="Logo" class="app-logo" onerror="this.style.display='none'">
-    <div class="spinner"></div>
-    <div class="loading-text">Đang tải dữ liệu...</div>
-
-    <!-- NẰM NỔI Ở ĐÁY MÀN HÌNH LOADER -->
-    <div class="developer-info">Xây dựng phát triển ứng dụng<br> <a href="mailto:nguyenanhthuan2@gmail.com">nguyenanhthuan2@gmail.com</a></div>
+    <div class="splash-card">
+      <div class="logo-ring">
+        <img src="logo.png" alt="Logo" class="app-logo" onerror="this.style.display='none'">
+      </div>
+      <div class="splash-kicker">APP SCHOOL</div>
+      <div class="splash-title">Hệ thống xử lý trùng lập xếp TKB</div>
+      <div class="splash-sub">Hệ thống xử lý trùng lập xếp TKB &amp; tiện ích giáo dục</div>
+      <div class="progress-track">
+        <div class="progress-bar"></div>
+      </div>
+      <div class="loading-text">Đang khởi tạo không gian làm việc...</div>
+    </div>
   </div>
 
   <!-- IFRAME ỨNG DỤNG -->
-  <iframe 
+  <iframe
     id="app-iframe"
-    src="https://script.google.com/macros/s/AKfycbwUDIAfEXQ5x3UBidKbkeBrfw8lP2QjwFrkVD4vvbmaiQoAABkuH3N23wnjqFQYS3lB/exec(Tạm dừng)" 
+    src="https://script.google.com/macros/s/AKfycbwUDIAfEXQ5x3UBidKbkeBrfw8lP2QjwFrkVD4vvbmaiQoAABkuH3N23wnjqFQYS3lB/exec"
     allow="fullscreen"
     loading="eager"
     onload="hideLoader()">
   </iframe>
 
-  <!-- NÚT CÀI ĐẶT (Chrome / Android / Edge) -->
+  <!-- NÚT CÀI ĐẶT (CHROME / ANDROID / EDGE) -->
   <button id="install-banner">
     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
     Cài đặt ứng dụng
   </button>
 
-  <!-- HƯỚNG DẪN CÀI TRÊN iOS (Safari) -->
+  <!-- HƯỚNG DẪN CÀI TRÊN iOS (SAFARI) -->
   <div id="ios-guide">
     <h3>Cài đặt ứng dụng trên iPhone / iPad</h3>
-    <p>Nhấn nút <strong>Chia sẻ</strong> → chọn <strong>Thêm vào Màn hình chính</strong></p>
+    <p>Nhấn nút <strong>Chia sẻ</strong> rồi chọn <strong>Thêm vào Màn hình chính</strong></p>
     <div class="steps">
       <div class="step">
         <div class="step-icon">⬆️</div>
@@ -223,41 +345,46 @@
   </div>
 
   <script>
+    // Tự động tải lại trang khi được chuyển từ Apps Script (tránh bị trắng)
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('forceReload') === '1') {
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.location.replace(cleanUrl);
+      }
+    })();
+
     // ========== ẨN LOADER ==========
     function hideLoader() {
       const loader = document.getElementById('loader');
-      if (loader) loader.classList.add('hidden');
+      if (loader && !loader.classList.contains('hidden')) {
+        setTimeout(() => loader.classList.add('hidden'), 250);
+      }
     }
-    setTimeout(hideLoader, 8000); // dự phòng
+    setTimeout(hideLoader, 8000);
 
     // ========== CÀI ĐẶT PWA ==========
     let deferredPrompt = null;
     const installBtn = document.getElementById('install-banner');
     const iosGuide = document.getElementById('ios-guide');
 
-    // Phát hiện iOS Safari
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
 
-    // Nếu đã cài rồi thì không hiện gì cả
-    if (isStandalone) {
-      // đã chạy như app → không cần nút
-    } 
-    // iOS → hiện hướng dẫn
-    else if (isIOS) {
+    if (!isStandalone && isIOS) {
       setTimeout(() => {
         iosGuide.style.display = 'block';
-      }, 1500);
+      }, 1800);
     }
 
-    // Chrome / Edge / Android → bắt sự kiện beforeinstallprompt
     window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();               // chặn banner mặc định của Chrome
+      e.preventDefault();
       deferredPrompt = e;
-      installBtn.style.display = 'flex'; // hiện nút của mình
+      if (!isStandalone) {
+        installBtn.style.display = 'flex';
+      }
     });
 
-    // Khi người dùng nhấn nút "Cài đặt ứng dụng"
     installBtn.addEventListener('click', async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -268,7 +395,6 @@
       deferredPrompt = null;
     });
 
-    // Sau khi cài thành công
     window.addEventListener('appinstalled', () => {
       installBtn.style.display = 'none';
       deferredPrompt = null;
