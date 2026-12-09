@@ -1,12 +1,12 @@
 {
-  "name": "Xếp Thời khóa biểu",
+  "name": "Xếp Thời Khóa Biểu",
   "short_name": "Xếp TKB",
-  "description": "Hệ thống kiểm tra trùng lập thời khóa biểu GV",
+  "description": "Hệ thống Xử lý trùng lập TKB",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1e40af",
-  "theme_color": "#1e40af",
+  "background_color": "#0e3b7a",
+  "theme_color": "#0e3b7a",
   "orientation": "portrait",
   "icons": [
     {
